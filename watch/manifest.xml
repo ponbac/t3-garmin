@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
+    <iq:application id="3e8d5b0c71f24a69b2c4d9e6a5078f13" type="watch-app" name="@Strings.AppName" entry="T3App" launcherIcon="@Drawables.LauncherIcon" minApiLevel="6.0.0">
+        <iq:products>
+            <iq:product id="fr57042mm"/>
+        </iq:products>
+        <iq:permissions>
+            <iq:uses-permission id="Communications"/>
+        </iq:permissions>
+        <iq:languages>
+            <iq:language>eng</iq:language>
+        </iq:languages>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>

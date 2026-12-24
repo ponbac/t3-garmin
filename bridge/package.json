@@ -1,0 +1,30 @@
+{
+  "name": "t3-garmin-bridge",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "effect-tsgo patch --oxlint",
+    "start": "bun src/main.ts",
+    "demo": "bun demo/main.ts",
+    "fmt": "oxfmt --write .",
+    "fmt:check": "oxfmt --check .",
+    "lint": "oxlint --config .oxlintrc.json",
+    "typecheck": "tsc --noEmit",
+    "test": "bun --bun vitest run",
+    "check": "bun run fmt:check && bun run lint && bun run typecheck && bun run test"
+  },
+  "dependencies": {
+    "@effect/platform-bun": "4.2.2",
+    "effect": "4.2.2"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "0.79.0",
+    "@effect/vitest": "4.2.2",
+    "@types/bun": "1.4.4",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}
