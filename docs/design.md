@@ -45,7 +45,7 @@ The watch does not talk to T3 Code directly. The list alone is around 100 KB the
 | Memory | 768 KB for the app, 64 KB for the glance |
 | API level | 6.0.3 |
 
-- Requests go through Garmin Connect on the phone, and need HTTPS with a certificate the phone trusts. Whether they reach a tailnet address through the phone's VPN is **untested**.
+- Requests go through Garmin Connect on the phone, and need HTTPS with a certificate the phone trusts. They reach a tailnet address through the phone's VPN, as tried on a real watch.
 - The watch stops an app that computes for too long in one go. Laying out text is the heaviest work here. In the simulator the longest texts the bridge sends take about a fifth of the limit.
 - When Garmin reaches no server it reports a 404 without a body. The app treats that as no contact.
 - A background service runs at most every five minutes, and there are reports of its notifications not showing on several models. So the app only fetches when it is on the screen.
