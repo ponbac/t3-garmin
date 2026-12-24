@@ -82,3 +82,7 @@ Copy the file to `GARMIN/APPS` on the watch over USB. The phone must be on the t
 
 - Alerts from the watch app. The phone app's own alerts, which Garmin mirrors, come first.
 - Spoken replies, once a real watch shows what the microphone can do.
+
+## Licence
+
+[MIT](LICENSE)
