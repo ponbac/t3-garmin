@@ -69,11 +69,13 @@ class SendView extends StopsView {
                 send();
             }
             WatchUi.requestUpdate();
-        } else if (_phase == SENDING && _call == null) {
+        } else if (_phase == SENDING) {
             if (passed(_since) >= GIVE_UP_MS) {
+                // A try that still waits for its answer may have arrived.
+                _mayHaveArrived = _mayHaveArrived || _call != null;
                 Buzz.refused();
                 enter(GAVE_UP);
-            } else if (passed(_triedAt) >= RETRY_MS) {
+            } else if (_call == null && passed(_triedAt) >= RETRY_MS) {
                 send();
             }
         } else if (_phase == SENT && passed(_since) >= RECEIPT_MS) {
@@ -87,7 +89,11 @@ class SendView extends StopsView {
         call.post(_path, _body);
     }
 
+    //! The answer to any of the tries, which can come after the watch gave up. The first clear one counts.
     function onAnswer(code as Number, data as Dictionary?) as Void {
+        if (_phase == SENT || _phase == REFUSED) {
+            return;
+        }
         _call = null;
         _code = code;
         _triedAt = System.getTimer();
