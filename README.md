@@ -6,7 +6,7 @@
 
 **Your coding agents, on your wrist.**
 
-An unofficial Garmin watch app for [T3 Code](https://t3.codes). See which threads want something,<br>read what they did, and answer without opening a laptop.
+An unofficial Garmin watch app for [T3 Code](https://t3.codes). See which threads want something, read what they did, and answer without opening a laptop.
 
 [What it does](#what-it-does) · [Buttons and colours](#buttons-and-colours) · [How it connects](#how-it-connects) · [Set it up](#set-it-up) · [Design](docs/design.md)
 
@@ -33,7 +33,7 @@ It runs on a real 42 mm Forerunner 570, the watch it is made for.
 
 An answer can start a deploy, so a wrong one is worse than none.
 
-- **You can always stop it.** Everything sent waits three seconds, and only BACK does anything then.
+- **You can change your mind.** Everything sent waits three seconds, and only BACK does anything then.
 - **Nothing happens twice.** A send without an answer is tried for half a minute, and T3 Code recognises a resend.
 - **You answer what you have seen.** The watch offers answers only once the question has been on the screen. If the thread has gone on, a reply is refused.
 - **It never guesses.** News older than a minute never says "All quiet". What the watch can't show whole, or needs your own words, says "Answer in T3 Code".
