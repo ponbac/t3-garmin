@@ -1,43 +1,65 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<div align="center">
+
+<img src="assets/icon.svg" width="96" height="96" alt="">
 
 # t3-garmin
 
-An unofficial Garmin watch app for [T3 Code](https://t3.codes). See which threads want something, read what they said, and answer from the wrist. Made for the 42 mm Forerunner 570.
+**Your coding agents, on your wrist.**
 
-> This is a personal project. It is not affiliated with, endorsed by or maintained by T3 Tools, Inc. or Garmin.
+An unofficial Garmin watch app for [T3 Code](https://t3.codes). See which threads want something,<br>read what they did, and answer without opening a laptop.
 
-![The app, with invented threads](docs/screens.png)
+[What it does](#what-it-does) · [Buttons and colours](#buttons-and-colours) · [How it connects](#how-it-connects) · [Set it up](#set-it-up) · [Design](docs/design.md)
 
-- `watch/` is the Connect IQ app, with a glance.
-- `bridge/` is a small service on one of your machines. It reads T3 Code on each of them and gives the watch one short list.
-- [docs/design.md](docs/design.md) has the choices behind it.
+<img src="docs/demo.webp" width="100%" alt="A 40 second film. An agent asks if it should merge. The watch shows the question, then the recommended answer, counts down three seconds and sends it, and the thread goes on. A finished thread is then read page by page and gets the reply 'approved'.">
 
-Status: works in the simulator against real threads. **Not yet tried on a watch.**
+<sub>The app's own screens, recorded in Garmin's simulator with invented threads. The watch around them and the thread beside it are drawn.</sub>
 
-```mermaid
-flowchart LR
-  W[Watch] -- Bluetooth --> P[Garmin Connect on the phone]
-  P -- tailnet, HTTPS + watch key --> B[Bridge]
-  B --> D[T3 Code on the same machine]
-  B -- tailnet --> O[T3 Code on another machine]
-```
+</div>
 
-## How it works on the wrist
+## What it does
 
-**The ring is the map.** Every screen is one stop on it. DOWN goes on, UP goes back, START acts, BACK leaves. Swipes and taps do the same.
+Agents stop to ask. Most questions have a few options, and the first one is usually the answer. That should not need a laptop. Here it takes a few presses on a watch you already wear.
 
-- The app opens on the most pressing thread, or on a summary when nothing is.
-- **Violet means it is your turn.** Blue is working, green done, red failed, grey read.
-- A long question is cut down to the sentence that asks. START shows all of it, page by page, then the answers. A question you have read whole on its card goes straight to the answers.
-- Everything sent waits three seconds, and only BACK does anything then. A send without an answer is tried for half a minute, and a resend never happens twice.
-- Opening a finished thread marks it as read in T3 Code, once its text is on the screen. BACK then brings up the next one.
-- News older than a minute never says "All quiet". Neither does the watch when a machine is out of reach.
-- What the watch can't show whole, or needs your own words, says "Answer in T3 Code".
-- A thread can be settled once its run is over.
+- **Answer a question.** The recommended option comes first. Several questions, and questions with several choices, work too.
+- **Read the last message** of a thread, page by page. Opening a finished one marks it as read in T3 Code, and BACK brings up the next.
+- **Reply** with one of the texts you have chosen beforehand, or **settle** a thread once its run is over.
+- **See all your machines in one list.** If one is out of reach, the watch says so.
 
-## The bridge
+It runs on a real 42 mm Forerunner 570, the watch it is made for.
 
-It listens on 127.0.0.1 only. `tailscale serve` adds HTTPS and lets your tailnet in, and every request needs the watch's key.
+<img src="docs/screens.webp" width="100%" alt="Eight screens of the app. All quiet, with two threads working. A long question on its first page. A question where several options can be picked. The countdown before an answer is sent, with BACK to stop it. A failed thread with the reason. A fixed reply, 'merge it'. A question with code that has to be answered in T3 Code. A send that may have arrived.">
+
+### Hard to get wrong
+
+An answer can start a deploy, so a wrong one is worse than none.
+
+- **You can always stop it.** Everything sent waits three seconds, and only BACK does anything then.
+- **Nothing happens twice.** A send without an answer is tried for half a minute, and T3 Code recognises a resend.
+- **You answer what you have seen.** The watch offers answers only once the question has been on the screen. If the thread has gone on, a reply is refused.
+- **It never guesses.** News older than a minute never says "All quiet". What the watch can't show whole, or needs your own words, says "Answer in T3 Code".
+
+[docs/design.md](docs/design.md) has the reasons behind these choices.
+
+## Buttons and colours
+
+<img src="docs/buttons.webp" width="100%" alt="The watch with its buttons explained. The ring has one stop for each thread, and whoever needs you comes first. UP goes back. DOWN goes on to the next thread, page or answer. START opens, picks and sends. BACK leaves, or stops what is being sent. Violet is your turn, red failed, green done, blue working and grey read.">
+
+Swipes and taps do the same as the buttons. The app opens on the most pressing thread, or on a summary when nothing is. A long question is cut down to the sentence that asks. START shows all of it, then the answers. A question you have read whole on its card goes straight to the answers.
+
+## How it connects
+
+<img src="docs/connection.svg" width="100%" alt="The watch talks to Garmin Connect on the phone over Bluetooth. The phone asks the bridge over HTTPS with a key. The bridge asks T3 Code on each of your machines. Phone, bridge and machines are in one tailnet.">
+
+- [`watch/`](watch) is the Connect IQ app, with a glance.
+- [`bridge/`](bridge) is a small service on one of your machines. It reads T3 Code on each of them and gives the watch one short list.
+
+The bridge listens on 127.0.0.1 only. `tailscale serve` adds HTTPS and lets your tailnet in, and every request needs the watch's key. T3 Code's tokens never reach the watch.
+
+## Set it up
+
+You need T3 Code, [Tailscale](https://tailscale.com) on the phone and the machines, [Bun](https://bun.sh) (tried with 1.5), the [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/) and a signing key for it.
+
+### The bridge
 
 1. Make a key, in a folder of its own outside the checkout:
 
@@ -52,7 +74,7 @@ It listens on 127.0.0.1 only. `tailscale serve` adds HTTPS and lets your tailnet
    ```
 
 3. Write `~/.config/t3-garmin/bridge.json` after [settings.example.json](bridge/settings.example.json), with that key and the tokens, and `chmod 600` it.
-4. Run `bridge/install.sh` (it needs Bun, tried with 1.5), or `bridge/install.sh <settings-file>` if you keep it elsewhere. Run it again after a change.
+4. Run `bridge/install.sh`, or `bridge/install.sh <settings-file>` if you keep it elsewhere. Run it again after a change.
 5. `tailscale serve --bg --https=8499 http://127.0.0.1:18499`
 
 | Setting | Does |
@@ -60,17 +82,16 @@ It listens on 127.0.0.1 only. `tailscale serve` adds HTTPS and lets your tailnet
 | `writes` | Lets the watch answer, reply, settle and mark as read on that machine. Off unless set. The token then needs `orchestration:operate` |
 | `replies` | The only texts the watch can send. The bridge refuses anything else |
 
-**Whoever holds the watch key can pick offered answers and send those replies**, to agents that may have full access to your machines. The `.prg` file holds the key too. If either is lost, make a new key and rebuild. Keep the bridge off the public internet: it is made for a tailnet.
+> [!WARNING]
+> **Whoever holds the watch key can pick offered answers and send those replies**, to agents that may have full access to your machines. The `.prg` file holds the key too. If either is lost, make a new key and rebuild. Keep the bridge off the public internet: it is made for a tailnet.
 
-## Build and install the app
-
-You need the [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/) and a signing key.
+### The app
 
 ```sh
 watch/build.sh <signing-key.der> https://<machine>.<tailnet>.ts.net:8499 ~/.config/t3-garmin/watch.key ~/.config/t3-garmin/threads.prg
 ```
 
-Copy the file to `GARMIN/APPS` on the watch over USB. The phone must be on the tailnet.
+Copy the file to `GARMIN/APPS` on the watch over USB. The phone must be on the tailnet when you use the app.
 
 ## Work on it
 
@@ -86,3 +107,5 @@ Copy the file to `GARMIN/APPS` on the watch over USB. The phone must be on the t
 ## Licence
 
 [MIT](LICENSE)
+
+This is a personal project. It is not affiliated with, endorsed by or maintained by T3 Tools, Inc. or Garmin.
