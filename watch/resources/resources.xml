@@ -1,0 +1,9 @@
+<resources>
+    <strings>
+        <string id="AppName">Agent Threads</string>
+    </strings>
+    <drawables>
+        <bitmap id="LauncherIcon" filename="launcher.png"/>
+        <bitmap id="Night" filename="night.png"/>
+    </drawables>
+</resources>

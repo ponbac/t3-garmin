@@ -1,4 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#4f46e5"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="26" font-weight="600" fill="#ffffff">TG</text>
+  <!-- The app's ring with one thread that asks, around a prompt. -->
+  <defs>
+    <linearGradient id="sky" x1="12" y1="4" x2="52" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B0C26"/>
+      <stop offset="1" stop-color="#2C1550"/>
+    </linearGradient>
+    <linearGradient id="asks" x1="32" y1="6" x2="54" y2="46" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9C8BFF"/>
+      <stop offset="1" stop-color="#DB6CFF"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="32" fill="url(#sky)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M37.4 6.6A26 26 0 0 1 56.7 40.0" stroke="url(#asks)" stroke-width="7"/>
+    <path d="M51.3 49.4A26 26 0 0 1 12.7 49.4M7.3 40.0A26 26 0 0 1 26.6 6.6" stroke="#6A5BB8" stroke-width="4"/>
+    <path d="M22 23L31 32L22 41M35 42H44" stroke="#F4F4FA" stroke-width="5"/>
+  </g>
 </svg>

@@ -1,0 +1,9 @@
+{
+  "watchKey": "64 hex characters from: openssl rand -hex 32",
+  "port": 18499,
+  "machines": [
+    { "name": "server", "url": "http://127.0.0.1:3773", "token": "from: t3 auth session issue", "writes": true },
+    { "name": "workstation", "url": "https://workstation.example.ts.net", "token": "issued on that machine" }
+  ],
+  "replies": ["continue", "approved", "status?", "rebase on latest main"]
+}

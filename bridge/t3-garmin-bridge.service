@@ -1,0 +1,16 @@
+[Unit]
+Description=T3 Code threads for the Garmin watch
+After=network-online.target
+
+[Service]
+Environment="T3_GARMIN_SETTINGS=@SETTINGS@"
+ExecStart="@BUN@" %h/.local/share/t3-garmin/bridge.js
+WorkingDirectory=/
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target
